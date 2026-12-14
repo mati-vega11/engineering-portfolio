@@ -11,3 +11,5 @@ Source: *Proyecto vinculado: recuperación de energía de hornos para calentamie
 The PNGs were extracted directly from the embedded PDF images. Original numerical labels, colours and the P&ID title block are retained. The P&ID credits Javier Aguilera as drafter, Ignacio Núñez as reviewer and Valentina Abarca as approver. Matías Vega's contribution concerned flow estimation, hydraulic calculations, pump selection and economics within the student team.
 
 These are concept/basic-engineering illustrations. Their annotations are not a final equipment specification. The complete industrial report and workbook are not included in this selection.
+
+`heat-recovery-flow-report.png` was rendered from Figure 11, PDF page 19, preserving the diagram, values and title block. Some diagram values differ from the report text and are preliminary; the diagram is used to communicate system layout, not final operating specifications.
