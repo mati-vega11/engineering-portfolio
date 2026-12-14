@@ -28,11 +28,15 @@ I programmed operator menus for a new boiler installation, taking into account t
 
 The interfaces supported remote monitoring and adjustment by the engineering team. The internship report identifies these functions but does not name the interface software or communication protocol.
 
+## Predictive-maintenance call and SMS alerts
+
+I built a Python notification service for the existing boiler fault-prediction workflow. Every 20 minutes, it received the reported boiler states, selected the on-call technician by weekday and initiated a phone call and SMS with the boiler, fault and site details. The predictive model itself was developed by the engineering lead. I used Termux on an Android phone and an SSH connection to run the alert service without adding phone-system costs.
+
 ## Additional experience
 
 - Assisted with building-site boiler inspections using an ultrasonic flow meter and a thermal camera.
 - Designed a component and prepared a technical drawing for an adapted tube-pressing tool; the component was manufactured externally and assembled to the press.
 
-**Tools and skills:** combustion-gas analyser, thermal instrumentation, operating-point comparison, data visualisation, remote monitoring interfaces and control-system parameters.
+**Tools and skills:** combustion-gas analyser, Python, thermal instrumentation, operating-point comparison, data visualisation, remote monitoring interfaces, control-system parameters and automation.
 
-*Source: first internship report, Sections 3.2.3–3.2.5. The reported work was performed during January and February 2025.*
+*Source: first internship report, Sections 3.2.1, 3.2.3–3.2.5. The reported work was performed during January and February 2025.*
