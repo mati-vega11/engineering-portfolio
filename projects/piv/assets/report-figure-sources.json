@@ -1,0 +1,126 @@
+{
+  "source": "December 2026 thesis report supplied by the author",
+  "method": "PyMuPDF rendering at 3 pixels per PDF point; figure-area crop only; original data, colours, labels and scales retained",
+  "figures": [
+    {
+      "file": "report-field-15.png",
+      "pdf_page": 57,
+      "crop_points": [
+        85,
+        32,
+        553,
+        281
+      ]
+    },
+    {
+      "file": "report-field-30.png",
+      "pdf_page": 62,
+      "crop_points": [
+        85,
+        32,
+        553,
+        281
+      ]
+    },
+    {
+      "file": "report-field-45.png",
+      "pdf_page": 65,
+      "crop_points": [
+        85,
+        32,
+        553,
+        281
+      ]
+    },
+    {
+      "file": "report-field-60.png",
+      "pdf_page": 69,
+      "crop_points": [
+        85,
+        32,
+        553,
+        281
+      ]
+    },
+    {
+      "file": "report-field-75.png",
+      "pdf_page": 73,
+      "crop_points": [
+        85,
+        32,
+        553,
+        281
+      ]
+    },
+    {
+      "file": "report-field-90.png",
+      "pdf_page": 77,
+      "crop_points": [
+        85,
+        32,
+        553,
+        281
+      ]
+    },
+    {
+      "file": "report-circulation-90.png",
+      "pdf_page": 87,
+      "crop_points": [
+        85,
+        30,
+        553,
+        277
+      ]
+    },
+    {
+      "file": "report-flow-circulation-90.png",
+      "pdf_page": 90,
+      "crop_points": [
+        80,
+        30,
+        600,
+        231
+      ]
+    },
+    {
+      "file": "report-asymmetry.png",
+      "pdf_page": 91,
+      "crop_points": [
+        85,
+        30,
+        553,
+        266
+      ]
+    },
+    {
+      "file": "report-energy-angle.png",
+      "pdf_page": 94,
+      "crop_points": [
+        135,
+        60,
+        505,
+        294
+      ]
+    },
+    {
+      "file": "report-energy-asymmetry.png",
+      "pdf_page": 95,
+      "crop_points": [
+        85,
+        143,
+        553,
+        431
+      ]
+    },
+    {
+      "file": "report-profiles-30.png",
+      "pdf_page": 62,
+      "crop_points": [
+        85,
+        480,
+        560,
+        638
+      ]
+    }
+  ]
+}

@@ -17,3 +17,7 @@ The original run and rendering summaries are the basis of `../processing-record.
 ## December thesis-report figures
 
 `wave-repeatability-report.png` and `piv-lamb-oseen-report.png` are rendered crops of Figures 6.1 and 6.38 in the December 2026 thesis report (PDF pages 55 and 81). Only the figure areas are cropped; axes, scales, symbols and scientific annotations are preserved. No field values or curves were recomputed, recoloured or enhanced. Captions and interpretation appear in the project README.
+
+## Report results used in the main project page
+
+The `report-*.png` figures are figure-area crops rendered directly from the author-supplied December 2026 thesis PDF at 3 pixels per PDF point. Original coordinates, time labels, scales, curves and annotations are preserved. No numerical values or field colours were altered. See [the extraction manifest](report-figure-sources.json) for PDF pages and crop bounds. Older video-derived assets are retained in the repository history but are not featured in the current case study.
