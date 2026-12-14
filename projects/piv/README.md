@@ -168,3 +168,5 @@ These research-source snapshots require run-specific calibration, masks and sett
 ## Source
 
 Based on the December 2026 thesis report, *Estudio experimental de la interacción entre undular bore y objetos semisumergidos en un canal de olas mediante velocimetría por imágenes de partículas*, Chapters 5–7. Figures on this page are report figures or the original experimental-layout illustration. [Figure provenance](assets/README.md).
+
+[Read the full thesis report (PDF, Spanish)](Informe%20memoria-MV.pdf)
