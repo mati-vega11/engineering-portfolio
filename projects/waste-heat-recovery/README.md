@@ -19,17 +19,28 @@ Within the student team, I focused on:
 
 The team worked jointly on the overall study. The deliverable was basic engineering and feasibility analysis; HORSE Chile's engineering team handled subsequent detailed engineering.
 
-## Proposed integration
+## Proposed heat-recovery system
+
+![Process-flow diagram of the proposed waste-heat recovery loop](assets/heat-recovery-flow-report.png)
+
+*Figure 11 of the team's July 2025 report: oil is pumped through a heat exchanger while the furnace exhaust passes through the other side. Diagram prepared by Javier Aguilera, reviewed by Ignacio Núñez and approved by Valentina Abarca, as credited in the title block. Values shown are preliminary study inputs; some differ from the report text and require reconciliation before use as operating specifications.*
+
+The proposed system uses furnace exhaust to preheat the quenching oil, reducing the heating duty required from the existing electric heaters.
+
+<details>
+<summary>View original piping concepts and P&ID</summary>
 
 | Piping arrangement, view 1 | Piping arrangement, view 2 |
 | --- | --- |
 | ![Proposed oil piping loop, first view](assets/piping-view-1.png) | ![Proposed oil piping loop, second view](assets/piping-view-2.png) |
 
-*Original team concept views, Figure 8 of the report. The proposed loop routes oil through a heat exchanger exposed to furnace exhaust and returns it to the existing process.*
+*Original team concept views, Figure 8 of the report.*
 
 ![Team P&ID for the proposed heat-recovery loop](assets/process-pid.png)
 
-*Original team P&ID, Figure 10. Drawn by Javier Aguilera, reviewed by Ignacio Núñez and approved by Valentina Abarca, as credited in its title block. It provides integration context for my calculations. Original concept-stage labels are retained; the diagram's numerical annotations are not presented here as verified final operating conditions.*
+*Figure 10: team P&ID, drawn by Javier Aguilera, reviewed by Ignacio Núñez and approved by Valentina Abarca. Concept-stage annotations are not verified final operating conditions.*
+
+</details>
 
 ## Engineering workflow
 
