@@ -280,7 +280,7 @@ namespace WaveChannelController
             stopButton.ForeColor = Color.White;
 
             SetTextBox(experimentNameTextBox, "ensayo_olas", 150);
-            SetTextBox(adbPathTextBox, "C:\\platform-tools\\adb.exe", 170);
+            SetTextBox(adbPathTextBox, "adb.exe", 170);
             SetTextBox(focusTapTextBox, "1150,550", 78);
             SetTextBox(swipeTextBox, "1150,710,1050,710", 126);
             SetTextBox(recordTapTextBox, "1950,500", 78);
