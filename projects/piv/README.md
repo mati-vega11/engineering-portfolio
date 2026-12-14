@@ -1,12 +1,12 @@
-# Experimental PIV and wave-channel development
+# Experimental PIV: wave–plate interaction
 
-**Research thesis | LEAF-NL, Universidad de Chile | March 2026–present**
+**Research thesis | LEAF-NL, Universidad de Chile | 2026**
 
 [Back to portfolio](../../README.md)
 
-## Engineering objective
+I developed an experimental wave-generation platform and a planar PIV workflow to investigate how a partially submerged plate changes the flow induced by an undular bore. This case study follows the results of my December 2026 thesis report: wave repeatability, velocity/vorticity fields, circulation, temporal response, vorticity asymmetry and kinetic energy.
 
-Develop and evaluate a controlled wave-generation platform and a planar PIV workflow to study an undular bore interacting with a partially submerged plate. The December 2026 thesis report documents six orientations (15°, 30°, 45°, 60°, 75° and 90°), velocity and vorticity fields, velocity profiles, signed circulation and kinetic-energy analysis.
+The angular study uses a 40 mm plate and an initial water depth of 40 mm, with six orientations: 15°, 30°, 45°, 60°, 75° and 90°.
 
 ## My contribution
 
@@ -15,19 +15,7 @@ Develop and evaluate a controlled wave-generation platform and a planar PIV work
 - Developed PIV processing in Python and MATLAB, including spatial calibration, image preprocessing, FFT cross-correlation, predictor-based refinement, subpixel displacement estimation and vector screening.
 - Characterised wave-channel repeatability and analysed how plate orientation changes the measured flow.
 
-## Wave channel: mechanics, instrumentation and control
-
-![Longitudinal and top views of the experimental wave channel](assets/experimental-setup.png)
-
-*Experimental layout from the thesis material. The channel is 2.0 m long and 0.60 m wide; the plate width is 40 mm. The angular comparison uses an initial water depth of 40 mm. Original Spanish labels are retained.*
-
-The DC motor drives a moving wall/piston through a belt transmission. An AS5600 magnetic encoder measures shaft angle over I²C, while an ACS712 measures motor current. An Arduino Uno commands a BTS7960 H-bridge through PWM and direction signals.
-
-The C# desktop application configures piston motion and acquisition, receives telemetry in the background, displays time histories and coordinates recording with the movement command. Communication uses USB serial at 500,000 baud, ASCII commands and 22-byte binary telemetry packets containing timestamp, encoder position, current and experiment state.
-
-Arduino firmware is written in C++. Its motion sequence comprises idle, forward, pause and return. Forward motion uses the configured PWM; a PID controller uses encoder position and velocity to return to the initial reference. Encoder wrap tracking supports motion spanning more than one revolution. The acquisition interval is configurable from 1 ms to 1 s; the report illustrates operation at 50 Hz. This configuration range is not a claim of independently verified performance at every sampling rate.
-
-Current and angle are measured; linear motion is derived from the transmission geometry. Torque, mechanical/electrical power and energy are model-based estimates computed by the desktop application.
+## 1. Wave-generation repeatability
 
 ![Bore-front speed repeatability at three water depths](assets/wave-repeatability-report.png)
 
@@ -45,63 +33,138 @@ Five runs were analysed at each initial water depth. Bore-front speed was obtain
 
 The 4 cm condition used for the angular study closely reproduced the design target Fr = 1.10. Its 95% confidence interval, [1.065, 1.134], includes that target. These statistics describe wave-generation repeatability, rather than PIV measurement uncertainty.
 
-## PIV workflow documented in the December report
+## 2. Velocity and vorticity: effect of plate orientation
 
-1. Convert each image to grayscale; improve local contrast with CLAHE (8×8 tile grid, clip limit 2).
-2. Estimate the illumination background with Gaussian smoothing (σ = 9 px), apply weighted particle enhancement and normalise using the 1st and 99th intensity percentiles.
-3. Estimate displacement using FFT cross-correlation normalised by interrogation-window energy.
-4. Interpolate the first-pass field to predict second-pass displacement, estimate a residual correction and refine the correlation peak with a local Gaussian subpixel fit.
-5. Exclude plate/ROI masks, non-finite displacements and correlation peaks below 0.18; convert accepted displacements to physical velocity, correcting the image-axis direction.
-6. Calculate normal vorticity, integrate positive and negative circulation separately and extract velocity profiles and time histories.
+The field maps show normal vorticity in colour and in-plane velocity through black arrows. The grey plate and coloured sampling lines locate the object and the velocity-profile cuts. Coordinates are normalised by the plate width. The snapshots below are selected instants from each experiment, rather than simultaneous measurements across angles; each figure retains its own time, frame pair and colour scale.
 
-| Parameter | Reported configuration |
-| --- | --- |
-| Recording rate | 240 frames/s |
-| Image-pair separation | 4 frame intervals; Δt ≈ 16.7 ms |
-| Spatial calibration example | 40 mm reference over approximately 205.4 px; 0.1948 mm/px |
-| First interrogation pass | 64×64 px; 50% overlap |
-| Second interrogation pass | 32×32 px; 75% overlap |
-| Final vector-grid spacing | 8 px, approximately 1.56 mm |
-| Second-pass window extent | Approximately 6.23 mm |
-| Minimum normalised correlation peak | 0.18 |
+### 30°: separated structures and local velocity changes
 
-Vector-grid spacing describes sampling density; the interrogation-window size also limits spatial resolution. The settings above are those documented in the December report and supersede the earlier 64→48 px configuration previously featured here.
+![Velocity and vorticity field at 30 degrees from the thesis](assets/report-field-30.png)
 
-## Selected analysis and results
+*Report Figure 6.10: t* = 32.6, t = 2.08 s, frames 499–503. The positive structure has travelled away from the negative region near the plate. The source uses a ±3 s⁻¹ vorticity display scale.*
 
-![Vorticity field and transverse velocity profile with Lamb–Oseen fit](assets/piv-lamb-oseen-report.png)
+![Velocity profiles and sampling strips at 30 degrees](assets/report-profiles-30.png)
 
-*Report Figure 6.38: the 90° case at t = 1.154 s (t* = 18.07). The left panel shows measured normal vorticity and the profile location; the right compares PIV velocity samples with a finite-core vortex-pair fit (R² = 0.984). Original scales and annotations are retained.*
+*Report Figure 6.11: the velocity cuts associated with the 30° field above. The transverse profile reveals successive local disturbances that are less distinct in the colour map. Profiles complement the spatial field interpretation.*
 
-- **Six-angle flow comparison:** velocity profiles complement field maps and reveal local changes that may be difficult to identify from vorticity maps alone. At larger orientations, nearby opposite-signed structures form dipoles and directed jets.
-- **Finite-core vortex modelling:** a Lamb–Oseen vortex-pair fit to one 90° velocity profile at t = 1.154 s achieved R² = 0.984. This supports the interpretation of that selected profile; it is not an independent validation of the complete PIV field.
-- **Signed circulation:** representative runs gave Pearson correlations of 0.992–0.998 between positive circulation and the magnitude of negative circulation. The reported circulation-balance metric ranged from 2.77% to 5.18%.
-- **Temporal response:** normalised FFT cross-correlation between local streamwise velocity and positive circulation exceeded 0.9 for 30°–90°, and reached 0.855 at 15°.
-- **Orientation-dependent energy:** mean kinetic energy in the selected vortical regions was greatest at 30° (0.01376 J/m), approximately 2.144 times the 90° value. Integration uses valid cells with |ωz| ≥ 0.8 s⁻¹ and excludes the plate.
+### 90°: interacting opposite-signed structures
 
-The measurements resolve two velocity components in one horizontal plane. Circulation refers to the observed ROI. The energy quantity is per unit vertical length (J/m); it does not represent total wave energy or dissipated energy. Correlations and fit statistics describe the reported comparisons and do not establish causality or three-dimensional flow structure.
+![Velocity and vorticity field at 90 degrees from the thesis](assets/report-field-90.png)
 
-## Earlier visual examples
+*Report Figure 6.32: t* = 26.1, frames 400–404. The initial opposite-signed pair produces a jet perpendicular to the plate. This differs from the more separated structures at low angles and the oblique jets observed at 45° and 60°.*
 
-![Matched velocity and vorticity fields around a 90-degree plate at t = 1.250 seconds](assets/velocity-vorticity-90deg-t1.250s.png)
+<details>
+<summary>Fields for the other four orientations</summary>
 
-*Earlier processing output: matched frame pair 300→304 at t = 1.250 s. Velocity uses a 0–195 mm/s colour scale and fixed-length direction arrows; the original overlay reports 93.7% valid vectors. Vorticity uses a saturated ±9 s⁻¹ display scale, Gaussian σ = 3 vector nodes and a |ωz| < 1 s⁻¹ display mask. Original field colours and colour bars are retained; the composition crops video borders/top text and adds 1.36× detail insets. These processing/display choices belong to this earlier illustration and are distinct from the December report's energy-integration threshold.*
+### 15° — Report Figure 6.2
 
-![Earlier nine-sample vorticity sequence for the 90-degree case](assets/vorticity-sequence-90deg.webp)
+![Report velocity and vorticity field at 15 degrees](assets/report-field-15.png)
 
-*Earlier time-sequence illustration retained for context. Its shared scale is −5.64 to +5.53 s⁻¹. It is not presented as a newly generated figure from the December report.*
+### 45° — Report Figure 6.14
 
-## Code and source documentation
+![Report velocity and vorticity field at 45 degrees](assets/report-field-45.png)
 
-- [Selected PIV processor](code/procesar_piv.py).
-- [Post-processing sources and configuration](code/README.md).
-- [Earlier processing record](processing-record.json).
-- [Figure provenance](assets/README.md).
+### 60° — Report Figure 6.20
 
-[December source snapshots](code/december-2026/README.md) include the PIV processor, C# desktop controller and Arduino C++ firmware found in the supplied G: project folder. The earlier sources remain available for the historical examples. The current PIV script defaults to 50% overlap in its second pass; reproducing the report requires explicitly setting the documented 75% overlap. Source inspection confirms implementation features, but these snapshots have not been executed or used to regenerate the published results here.
+![Report velocity and vorticity field at 60 degrees](assets/report-field-60.png)
 
-This page was updated from the December 2026 thesis report, *Estudio experimental de la interacción entre undular bore y objetos semisumergidos en un canal de olas mediante velocimetría por imágenes de partículas*, especially Sections 5.1–5.7, 6.1–6.6 and 7.1–7.2. The report documents the results; formal degree completion is not asserted here.
+### 75° — Report Figure 6.26
 
-## Tools
+![Report velocity and vorticity field at 75 degrees](assets/report-field-75.png)
 
-Python (NumPy, SciPy FFT, OpenCV, Matplotlib), MATLAB, C#, Arduino/C++, serial telemetry, I²C, PWM motor actuation, PID return control, encoder/current sensing, spatial calibration and planar PIV.
+Each panel preserves its reported frame pair, time, sampling lines and vorticity scale. The report presents three instants and associated velocity profiles for each orientation; these are selected examples.
+
+</details>
+
+### Finite-core vortex-pair interpretation
+
+![Measured vorticity and velocity profile with Lamb–Oseen fit](assets/piv-lamb-oseen-report.png)
+
+*Report Figure 6.38: a separate 90° snapshot at t = 1.154 s (t* = 18.07), with a transverse cut at ξ = 0.384. Blue circles are PIV velocity samples and the red curve is a Lamb–Oseen vortex-pair fit with background velocity. R² = 0.984 describes this selected profile fit.*
+
+## 3. Positive, negative and net circulation
+
+I integrated the positive and negative vorticity over the valid region of interest (ROI), excluding the plate. The figure compares Γ+, |Γ−| and their signed net circulation.
+
+![Positive negative and net circulation for the 90-degree run](assets/report-circulation-90.png)
+
+*Report Figure 6.44: circulation over 0 ≤ t* ≤ 50 for one representative 90° run. Positive circulation is red, the magnitude of negative circulation is blue, and net circulation is black. The reported balance metric is EΓ = 4.40%.*
+
+| Plate angle | Pearson r between Γ+ and magnitude of Γ− | Circulation-balance metric EΓ |
+| --- | --- | --- |
+| 15° | 0.998 | 2.77% |
+| 30° | 0.993 | 4.04% |
+| 45° | 0.992 | 4.47% |
+| 60° | 0.992 | 4.22% |
+| 75° | 0.994 | 5.18% |
+| 90° | 0.995 | 4.40% |
+
+*Report Table 6.1: one representative run per angle. EΓ = 100 × RMS(Γnet) / RMS(Γ+ + |Γ−|). The 45°, 60° and 90° cases were vertically reflected for consistent plate orientation, exchanging circulation-sign labels as described in the report.*
+
+Despite different spatial structures, the two circulation contributions follow closely related time histories. A small net circulation in the measured ROI does not establish that the flow is two-dimensional or that out-of-plane motion is absent.
+
+## 4. Temporal coordination between local flow and circulation
+
+![Normalised local streamwise velocity and circulation at 90 degrees](assets/report-flow-circulation-90.png)
+
+*Report Figure 6.46: the left panel locates the sampling strip; the right compares normalised local streamwise velocity and positive circulation at 90°. Velocity is averaged over five PIV columns in the upper and lower thirds of the ROI, excluding the central third containing the plate.*
+
+FFT cross-correlation gives the following peak correlations and time lags. Positive lag means the circulation follows the velocity signal.
+
+| Angle | Peak normalised correlation | Lag (ms) |
+| --- | --- | --- |
+| 15° | 0.855 | 121 |
+| 30° | 0.951 | 139 |
+| 45° | 0.965 | 101 |
+| 60° | 0.953 | 178 |
+| 75° | 0.938 | 138 |
+| 90° | 0.937 | 190 |
+
+*Report Table 6.2. The lags have no systematic trend with angle. The report interprets the response as temporally modulated by the bore crests, while geometry changes the arrangement and interaction of the structures.*
+
+## 5. Vorticity asymmetry and kinetic energy
+
+![Vorticity asymmetry across the six plate orientations](assets/report-asymmetry.png)
+
+*Report Figure 6.47: asymmetry index Aω from five runs per angle, with individual observations and mean ± sample standard deviation. The index compares the positive and negative vorticity extrema. The largest mean asymmetry occurs at 30° and the smallest at 90°.*
+
+![Mean kinetic energy normalised by the 90-degree result](assets/report-energy-angle.png)
+
+*Report Figure 6.50: mean kinetic energy per unit vertical length in valid ROI cells with |ωz| ≥ 0.8 s⁻¹, normalised by the mean at 90°. Squares show the five-run mean and error bars show one sample standard deviation. The dashed line marks the 90° reference.*
+
+| Angle | Runs | Mean energy ± sample SD (J/m) | Mean energy / 90° mean |
+| --- | --- | --- | --- |
+| 15° | 5 | 0.00998 ± 0.00162 | 1.556 |
+| 30° | 5 | 0.01376 ± 0.00139 | 2.144 |
+| 45° | 5 | 0.00879 ± 0.00018 | 1.370 |
+| 60° | 5 | 0.00749 ± 0.00060 | 1.168 |
+| 75° | 5 | 0.00656 ± 0.00093 | 1.023 |
+| 90° | 5 | 0.00642 ± 0.00080 | 1.000 |
+
+*Report Table 6.3. The highest mean energy occurs at 30°, approximately 2.144 times the 90° value. A strong but localised jet at 90° can coexist with a lower spatially integrated energy.*
+
+![Association between mean energy and vorticity asymmetry](assets/report-energy-asymmetry.png)
+
+*Report Figure 6.51: six angular means, each obtained from five runs. Mean normalised energy and mean asymmetry have Pearson r = 0.827 (p = 0.042). The dashed line is a linear fit. This association does not establish causality.*
+
+The measured field contains two velocity components in one horizontal plane. Energy is integrated over the selected vortical regions and expressed per unit vertical length; it is not total wave energy or dissipated energy.
+
+## Experimental platform and PIV method
+
+![Wave-channel experimental layout](assets/experimental-setup.png)
+
+The 2.0 m × 0.60 m channel uses a DC-motor-driven piston, timing belts and 3D-printed components. An AS5600 encoder and ACS712 current sensor feed an Arduino Uno; a BTS7960 H-bridge drives the motor. C# desktop software configures motion, logs telemetry and coordinates recording. Arduino C++ implements the motion sequence and PID-controlled return. Torque, power and energy displayed by the controller are derived estimates from current, angle and model parameters.
+
+Recordings are acquired at 240 fps. The report uses image pairs four frame intervals apart (Δt ≈ 16.7 ms), FFT correlation with 64×64 and 32×32 px interrogation windows, 50%/75% overlap and Gaussian subpixel peak refinement. The calibration example is 0.1948 mm/px, with an 8 px vector-grid spacing. Preprocessing uses CLAHE, illumination-background correction and percentile normalisation; plate/ROI masks and a minimum normalised correlation peak of 0.18 screen vectors.
+
+## Code
+
+- [PIV processor — Python](code/december-2026/procesar_piv.py)
+- [Wave-channel desktop controller — C#](code/december-2026/WaveChannelController.cs)
+- [Motor control and acquisition — Arduino/C++](code/december-2026/wave_channel_controller.ino)
+
+These research-source snapshots require run-specific calibration, masks and settings. Set second-pass overlap to 75% to match the report; the script default is 50%. See the [brief source notes](code/december-2026/README.md).
+
+## Source
+
+Based on the December 2026 thesis report, *Estudio experimental de la interacción entre undular bore y objetos semisumergidos en un canal de olas mediante velocimetría por imágenes de partículas*, Chapters 5–7. Figures on this page are report figures or the original experimental-layout illustration. [Figure provenance](assets/README.md).
