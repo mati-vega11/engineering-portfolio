@@ -1,10 +1,10 @@
-# Automotive manufacturing internship | HORSE Chile
+# Automotive Powertrain Manufacturing Internship | HORSE Powertrain
 
-**Industrial maintenance internship | January–February 2026**
+**HORSE Chile SpA, HORSE Powertrain | Automotive manufacturing plant | January–February 2026**
 
 [Back to portfolio](../../README.md)
 
-At HORSE Chile SpA, I supported maintenance and reliability work in an automotive transmission manufacturing plant. My work combined vibration-based fault diagnosis, critical-spares planning and Microsoft tools for maintenance data and alerts.
+I completed my internship at **HORSE Chile SpA, part of HORSE Powertrain**, at a plant that manufactures **gearboxes and differentials for the automotive industry**. Working in industrial maintenance, I supported the reliability of production and test equipment through vibration-based fault diagnosis, critical-spares planning and Microsoft tools for maintenance data and alerts.
 
 ## Vibration diagnosis on a gearbox test bench
 
