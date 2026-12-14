@@ -13,3 +13,7 @@ The files were selected from the Drive folder supplied by Matías for the portfo
 The two 60° example images preserve their own original overlays, masks and scales. They are not merged with the 90° results, and this portfolio does not treat the valid-vector fraction as a measurement-accuracy claim.
 
 The original run and rendering summaries are the basis of `../processing-record.json`. Per-computer paths are omitted from that portable record. The two summaries report different aggregate valid-vector fractions, which are kept separate.
+
+## December thesis-report figures
+
+`wave-repeatability-report.png` and `piv-lamb-oseen-report.png` are rendered crops of Figures 6.1 and 6.38 in the December 2026 thesis report (PDF pages 55 and 81). Only the figure areas are cropped; axes, scales, symbols and scientific annotations are preserved. No field values or curves were recomputed, recoloured or enhanced. Captions and interpretation appear in the project README.
